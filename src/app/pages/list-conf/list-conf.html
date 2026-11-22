@@ -1,0 +1,60 @@
+<section id="conferences" class="container py-5">
+
+  <div class="text-center mb-5">
+    <h2 class="fw-bold">Nos conférences</h2>
+    <p class="text-muted mb-0">Découvrez les prochains événements et réservez votre place.</p>
+  </div>
+
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    @for (conf of conferences; track conf.id) {
+      <div class="col">
+        <div class="card h-100 border-0 shadow-sm conf-card">
+
+          <div class="position-relative">
+            <img [src]="conf.picture" [alt]="conf.title" class="card-img-top conf-img">
+
+            @if (conf.available_place === 0) {
+              <span class="badge bg-danger position-absolute top-0 end-0 m-3">Complet</span>
+            } @else if (conf.available_place <= 10) {
+              <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-3">
+                Bientôt complet
+              </span>
+            } @else {
+              <span class="badge bg-success position-absolute top-0 end-0 m-3">Disponible</span>
+            }
+          </div>
+
+          <div class="card-body">
+            <h5 class="card-title fw-bold mb-3">{{ conf.title }}</h5>
+
+            <p class="card-text mb-2">
+              <i class="bi bi-calendar-event text-primary me-2"></i>
+              {{ conf.date | date: 'dd/MM/yyyy' }} à {{ conf.date | date: 'HH:mm' }}
+            </p>
+            <p class="card-text mb-2">
+              <i class="bi bi-geo-alt text-primary me-2"></i>
+              {{ conf.adresse }}
+            </p>
+            <p class="card-text mb-0">
+              <i class="bi bi-ticket-perforated text-primary me-2"></i>
+              Places disponibles : <strong>{{ conf.available_place }}</strong>
+            </p>
+          </div>
+
+          <div class="card-footer bg-white border-0 pb-3">
+            <button type="button" class="btn btn-primary w-100"
+                    [disabled]="conf.available_place === 0">
+              {{ conf.available_place === 0 ? 'Complet' : 'Réserver' }}
+            </button>
+          </div>
+
+        </div>
+      </div>
+    } @empty {
+      <div class="col-12">
+        <div class="alert alert-info text-center">Aucune conférence pour le moment.</div>
+      </div>
+    }
+  </div>
+
+</section>

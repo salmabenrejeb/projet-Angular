@@ -1,0 +1,13 @@
+.conf-img {
+  height: 200px;
+  object-fit: cover;
+}
+
+.conf-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.conf-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15) !important;
+}
