@@ -1,0 +1,14 @@
+<nav class="bg-white shadow-sm py-2">
+  <ul class="nav nav-pills justify-content-center">
+    @for (item of items; track item.label) {
+      <li class="nav-item">
+        <a class="nav-link fw-bold"
+           [class.active]="item.label === active"
+           [href]="item.target"
+           (click)="select(item.label)">
+          {{ item.label }}
+        </a>
+      </li>
+    }
+  </ul>
+</nav>

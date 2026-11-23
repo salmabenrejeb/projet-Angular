@@ -1,23 +1,12 @@
 import { Component } from '@angular/core';
+import { UserProfile } from '../../sharedComponent/user-profile/user-profile';
+import { Friends } from '../../sharedComponent/friends/friends';
+import { Notifications } from '../../sharedComponent/notifications/notifications';
 
 @Component({
-  imports: [],
+  imports: [UserProfile, Friends, Notifications],
   selector: 'app-home',
   styleUrl: './home.css',
   templateUrl: './home.html',
 })
-export class Home {
-  //attributs
-  title: String;
-  state:boolean
-  //constructor
-  constructor() {
-    this.title='HOME 4DAS10';
-    this.state =true;
-  }
-  change():void{
-    this.title='HOME 4DAS9';
-    this.state=false;
-  }  //methods
-  ngOnInit():void{}
-}
+export class Home {}

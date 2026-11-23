@@ -1,0 +1,29 @@
+.conf-card {
+  cursor: pointer;
+  border-radius: 12px;
+  background: #f8fafc;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.conf-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15) !important;
+}
+
+.conf-title {
+  color: #1e3a5f;
+  font-weight: 700;
+  font-family: serif;
+}
+
+.btn-vert {
+  background-color: #15803d;
+}
+
+.btn-orange {
+  background-color: #d97706;
+}
+
+.btn-rouge {
+  background-color: #c62828;
+}
