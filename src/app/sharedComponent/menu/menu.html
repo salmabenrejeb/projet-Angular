@@ -1,14 +1,32 @@
-<nav class="bg-white shadow-sm py-2">
-  <ul class="nav nav-pills justify-content-center">
-    @for (item of items; track item.label) {
-      <li class="nav-item">
-        <a class="nav-link fw-bold"
-           [class.active]="item.label === active"
-           [href]="item.target"
-           (click)="select(item.label)">
-          {{ item.label }}
-        </a>
-      </li>
-    }
-  </ul>
+<nav class="navbar navbar-expand-lg navbar-dark custom-navbar shadow">
+  <div class="container">
+
+    <a class="navbar-brand fw-bold" routerLink="/home">
+      <span class="brand-icon">C</span>
+      ConferenceHub
+    </a>
+
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#menuContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menuContent">
+
+      <ul class="navbar-nav ms-auto">
+        @for (item of items; track item.label) {
+          <li class="nav-item">
+            <a class="nav-link"
+               [routerLink]="item.link"
+               [class.active]="item.label === active"
+               (click)="select(item.label)">
+              {{ item.label }}
+            </a>
+          </li>
+        }
+      </ul>
+
+    </div>
+  </div>
 </nav>
