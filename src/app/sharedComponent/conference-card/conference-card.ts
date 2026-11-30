@@ -1,10 +1,11 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { conference } from '../../models/conference';
 
 @Component({
   selector: 'app-conference-card',
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './conference-card.html',
   styleUrl: './conference-card.css',
 })

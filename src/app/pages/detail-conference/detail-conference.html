@@ -1,0 +1,25 @@
+<div class="container py-4">
+
+  @if (conference) {
+    <div class="card shadow-sm border-0 border-start border-4 border-info p-4">
+      <h3 class="fw-bold" style="color:#1e3a5f;">{{ conference.title | uppercase }}</h3>
+
+      <p class="text-muted">{{ conference.description }}</p>
+
+      <p class="mb-1"><strong>Date :</strong> {{ conference.date | date: 'dd/MM/yyyy' }}</p>
+      <p class="mb-1"><strong>Lieu :</strong> {{ conference.place }}</p>
+      <p class="mb-3">
+        <strong>Places restantes :</strong>
+        {{ conference.maxParticipants - conference.nbParticipants }}
+      </p>
+
+      <div>
+        <a routerLink="/list" class="btn btn-outline-dark btn-sm">Retour à la liste</a>
+      </div>
+    </div>
+  } @else {
+    <div class="alert alert-warning">Conférence introuvable.</div>
+    <a routerLink="/list" class="btn btn-outline-dark btn-sm">Retour à la liste</a>
+  }
+
+</div>
